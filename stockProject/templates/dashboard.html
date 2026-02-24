@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h1>Dashboard</h1>
+
+<p>Total Products: {{ total_products }}</p>
+<p>Total Stock Items: {{ total_stock }}</p>
+<p>Low Stock Items: {{ low_stock_count }}</p>
+
+<div class="menu">
+    <a href="/add-category/">Add Category</a>
+    <a href="/add-product/">Add Product</a>
+    <a href="/products/">View Products</a>
+    <a href="/stock/">Stock In / Out</a>
+</div>
+
+<form method="post" action="{% url 'logout' %}" class="logout-btn">
+    {% csrf_token %}
+    <button type="submit">Logout</button>
+</form>
+
+{% endblock %}

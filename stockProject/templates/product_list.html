@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>Product List</h2>
+
+<form method="get" style="margin-bottom:15px;">
+    <input type="text" name="q" placeholder="Search product..." value="{{ request.GET.q }}">
+    <button type="submit">Search</button>
+</form>
+
+<table border="1">
+<tr>
+    <th>Name</th>
+    <th>Category</th>
+    <th>Quantity</th>
+    <th>Price</th>
+    <th>Action</th>
+</tr>
+
+{% for product in products %}
+<tr {% if product.quantity < product.reorder_level %} style="background-color:#ffe6e6;" {% endif %}>
+    <td>{{ product.name }}</td>
+    <td>{{ product.category.name }}</td>
+    <td>{{ product.quantity }}</td>
+    <td>{{ product.price }}</td>
+    <td>
+    {% if request.user.is_superuser %}
+        <a href="/delete-product/{{ product.id }}/" style="color:red;">Delete</a>
+    {% else %}
+        No Access
+    {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">Back to Dashboard</a>
+
+{% endblock %}
